@@ -18,8 +18,8 @@ import AuthComponent from './components/LoginRegister'; // Assuming this handles
 import RevisionList from './components/RevisionList.tsx';
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error
-import { auth as firebaseAuth } from './firebase-config'; // Import Firebase auth instance
+
+import { auth as firebaseAuth } from './firebase-config.ts'; // Import Firebase auth instance
 import { signOut } from 'firebase/auth'; // For logout functionality
 import LandingPage from './components/LandingPage.tsx';
 

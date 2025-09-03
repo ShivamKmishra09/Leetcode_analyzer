@@ -1,8 +1,7 @@
 import { Modal, ScrollArea, Paper } from "@mantine/core";
-import { Prism } from '@mantine/prism';
+import { CodeHighlight } from '@mantine/code-highlight';
 
 // Code Modal Component
-
 interface PrismInput {
   title: string;
   lang_name: string;
@@ -14,7 +13,7 @@ interface CodeModalProps {
   submission: PrismInput | null;
 }
 
-function getLanguageForPrism(lang: string) {
+function getLanguageForHighlight(lang: string) {
   const mapping: Record<string, string> = {
     'python': 'python',
     'python3': 'python',
@@ -48,16 +47,13 @@ function CodeModal({ opened, onClose, submission }: CodeModalProps) {
       centered
     >
       <Paper p="md" withBorder style={{ maxHeight: '70vh', overflowY: 'auto', background: '#f9f9f9' }}>
-        <Prism colorScheme="dark"
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-          // @ts-ignore
-          language={getLanguageForPrism(submission?.lang_name.toLowerCase())}
-          withLineNumbers
+        <CodeHighlight
+          language={getLanguageForHighlight(submission.lang_name.toLowerCase())}
+          // withLineNumbers
           copyLabel="Copy code"
           copiedLabel="Copied!"
-        >
-          {submission.code}
-        </Prism>
+          code={submission.code}
+        />
       </Paper>
     </Modal>
   );

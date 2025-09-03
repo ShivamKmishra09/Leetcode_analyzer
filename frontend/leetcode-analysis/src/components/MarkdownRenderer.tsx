@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
-import { Prism } from '@mantine/prism';
+import { CodeHighlight } from '@mantine/code-highlight';
 import { Text, Title, List, Divider, Blockquote } from '@mantine/core';
 
 interface MarkdownRendererProps {
@@ -30,13 +30,13 @@ function MarkdownRenderer({ content }: MarkdownRendererProps) {
                     const match = /language-(\w+)/.exec(className || '');
                     const language = match ? match[1] : '';
 
-
                     return !inline && language ? (
-                        //     eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                        // @ts-ignore
-                        <Prism colorScheme="dark" language={language} my="md" withLineNumbers>
-                            {String(children).replace(/\n$/, '\n')}
-                        </Prism>
+                        <CodeHighlight
+                            language={language as any}
+                            code={String(children).replace(/\n$/, '')}
+                            my="md"
+                        // withLineNumbers
+                        />
                     ) : (
                         <code className={className} {...props}>
                             {children}

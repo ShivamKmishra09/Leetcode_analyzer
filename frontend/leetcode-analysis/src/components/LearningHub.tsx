@@ -7,7 +7,7 @@ import {
     IconBulb, IconCode, IconTemplate, IconBrandLeetcode,
     IconCheck, IconCopy, IconBook
 } from '@tabler/icons-react';
-import { Prism } from '@mantine/prism';
+import { CodeHighlight } from '@mantine/code-highlight';
 import { fetchPatternInfo } from '../functions/helpers';
 import type { PatternInfo } from '../types/types';
 import MarkdownRenderer from './MarkdownRenderer';
@@ -276,7 +276,7 @@ function LearningHub() {
             "Redundant Connection"
         ],
         "Custom Data Structures": [
-            "Implementing a class with specific methods (e.g., LRU Cache, Min Stack)",
+            "Implementing a class with specific methods (e.g., Min Stack, LRUCache, TicTacToe)",
             "Combining existing data structures to solve a problem efficiently"
         ],
         "Bitwise Manipulation": [
@@ -394,7 +394,7 @@ function LearningHub() {
                     styles={{
                         // 
                         // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                        // @ts-expect-error
+                        // @ts-ignore
                         tabsList: {
                             flexWrap: 'wrap',
                             rowGap: '8px',
@@ -778,18 +778,16 @@ function LearningHub() {
 
                                     <Box mb="md" style={{ borderRadius: '8px', overflow: 'hidden' }}>
                                         <ScrollArea>
-                                            <Prism
-                                                colorScheme="dark"
+                                            <CodeHighlight
                                                 language={selectedLanguage === 'python' ? 'python' : 'javascript'}
-                                                withLineNumbers
+                                                // withLineNumbers
+                                                code={template}
                                                 styles={{
                                                     code: {
                                                         fontSize: isMobile ? '0.8rem' : '0.9rem',
                                                     }
                                                 }}
-                                            >
-                                                {template}
-                                            </Prism>
+                                            />
                                         </ScrollArea>
                                     </Box>
                                 </Card>

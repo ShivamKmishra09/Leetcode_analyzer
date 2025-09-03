@@ -1,5 +1,4 @@
-// const API_BASE_URL = 'http://localhost:8080';
-const API_BASE_URL = 'https://leetcode-project-backend-1082156221911.europe-west1.run.app'
+import { API_BASE_URL } from "../constants/api-constants.ts";
 
 export default async function RegisterLogin(idToken: string) {
     try {
@@ -9,7 +8,7 @@ export default async function RegisterLogin(idToken: string) {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                idToken: idToken
+                "idToken": idToken
             }),
         });
 

@@ -4,8 +4,9 @@ import { Modal, Paper, Title, Text, Group, Tabs, Accordion, Badge, Skeleton, Cen
 import { IconZoomCode, IconFocus, IconListCheck, IconGitCompare } from '@tabler/icons-react';
 import type { Submission } from '../types/types';
 import { fetchComparisonData } from '../functions/helpers';
-import { Prism } from '@mantine/prism';
+import { CodeHighlight } from '@mantine/code-highlight';
 import type { ComparisonData } from '../types/types';
+
 interface SolutionComparisonProps {
   opened: boolean;
   onClose: () => void;
@@ -15,7 +16,6 @@ interface SolutionComparisonProps {
 function SolutionComparison({ opened, onClose, submission }: SolutionComparisonProps) {
   const [comparisonData, setComparisonData] = useState<ComparisonData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-
 
   useEffect(() => {
     const loadComparisonData = async () => {
@@ -86,11 +86,11 @@ function SolutionComparison({ opened, onClose, submission }: SolutionComparisonP
                 Time: {submission.currentTimeComplexity} | Space: {submission.currentSpaceComplexity}
               </Text>
 
-              {/* // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                  // @ts-expect-error */}
-              <Prism colorScheme="dark" language={getLanguageForPrism(submission.lang)} withLineNumbers>
-                {submission.code}
-              </Prism>
+              <CodeHighlight
+                language={getLanguageForHighlight(submission.lang)}
+                // withLineNumbers
+                code={submission.code}
+              />
             </Paper>
 
             <Paper withBorder p="md">
@@ -102,10 +102,11 @@ function SolutionComparison({ opened, onClose, submission }: SolutionComparisonP
               {isLoading ? (
                 <CodeSkeleton />
               ) : (
-                // @ts-expect-error
-                <Prism colorScheme="dark" language={getLanguageForPrism(submission.lang)} withLineNumbers>
-                  {comparisonData?.optimalCode || "No optimal solution available"}
-                </Prism>
+                <CodeHighlight
+                  language={getLanguageForHighlight(submission.lang)}
+                  // withLineNumbers
+                  code={comparisonData?.optimalCode || "No optimal solution available"}
+                />
               )}
             </Paper>
           </Group>
@@ -116,10 +117,11 @@ function SolutionComparison({ opened, onClose, submission }: SolutionComparisonP
           {isLoading ? (
             <CodeSkeleton />
           ) : (
-            // @ts-expect-error
-            <Prism colorScheme="dark" language={getLanguageForPrism(submission.lang)} withLineNumbers>
-              {comparisonData?.diffView || "No diff information available"}
-            </Prism>
+            <CodeHighlight
+              language={getLanguageForHighlight(submission.lang)}
+              // withLineNumbers
+              code={comparisonData?.diffView || "No diff information available"}
+            />
           )}
         </Tabs.Panel>
 
@@ -176,7 +178,6 @@ function SolutionComparison({ opened, onClose, submission }: SolutionComparisonP
               <Skeleton height={90} width="100%" mb="md" />
             </>
           ) : comparisonData?.steps && comparisonData.steps.length > 0 ? (
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             comparisonData.steps.map((step: any, index: number) => (
               <Paper key={index} withBorder p="md" mb="md">
                 <Group mb="xs">
@@ -185,10 +186,10 @@ function SolutionComparison({ opened, onClose, submission }: SolutionComparisonP
                 </Group>
                 <Text size="sm" mb="sm">{step.description}</Text>
                 {step.code && (
-                  // @ts-expect-error
-                  <Prism colorScheme="dark" language={getLanguageForPrism(submission.lang)}>
-                    {step.code}
-                  </Prism>
+                  <CodeHighlight
+                    language={getLanguageForHighlight(submission.lang)}
+                    code={step.code}
+                  />
                 )}
               </Paper>
             ))
@@ -208,7 +209,7 @@ function SolutionComparison({ opened, onClose, submission }: SolutionComparisonP
 }
 
 // Helper functions
-function getLanguageForPrism(lang: string) {
+function getLanguageForHighlight(lang: string) {
   const mapping: Record<string, string> = {
     'python': 'python',
     'python3': 'python',
@@ -228,7 +229,5 @@ function getLanguageForPrism(lang: string) {
   };
   return mapping[lang.toLowerCase()] || 'javascript';
 }
-
-
 
 export default SolutionComparison;

@@ -1,10 +1,9 @@
 import type { Submission, AnalysisReport, ComparisonData, PatternInfo, OverallAnalysis } from "../types/types";
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error
-import { auth } from "../firebase-config";
-// const API_BASE_URL = 'http://localhost:8080';
-const API_BASE_URL = 'https://leetcode-project-backend-1082156221911.europe-west1.run.app'
+import { auth } from "../firebase-config.ts";
+import { API_BASE_URL } from "../constants/api-constants.ts";
+
 async function fetchFeedback(submission: Pick<Submission, 'id' | 'code' | 'lang' | 'title'>): Promise<{ data: AnalysisReport }> {
     const token = await auth.currentUser?.getIdToken();
     if (!token) {

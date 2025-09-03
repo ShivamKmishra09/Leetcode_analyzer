@@ -1,0 +1,54 @@
+# --- Environment & Dependencies ---
+
+# Virtual Environment
+# Contains installed packages and is specific to your machine.
+# Should be recreated from requirements.txt or pyproject.toml.
+.venv/
+venv/
+env/
+
+# Environment Variables
+# CRITICAL: This file contains secrets like API keys and database passwords.
+# Never commit this to version control.
+.env
+*.env
+
+# --- Python ---
+
+# Bytecode and compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# --- IDE / Editor ---
+
+# VSCode
+.vscode/
+
+# PyCharm
+.idea/
+
+# macOS
+.DS_Store
+
+# --- Testing & Linting ---
+
+# Pytest
+.pytest_cache/
+htmlcov/
+
+# MyPy
+.mypy_cache/
+
+# Ruff
+.ruff_cache/
+
+# Coverage
+.coverage
